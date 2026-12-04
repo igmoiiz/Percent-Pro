@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 import 'providers/calculator_provider.dart';
+import 'utils/consent_manager.dart';
 import 'utils/theme.dart';
 import 'screens/home_page.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  MobileAds.instance.initialize();
+  // Collect GDPR/UK consent before any ad is requested.
+  await ConsentManager.gatherConsent();
+  await MobileAds.instance.initialize();
   runApp(
     MultiProvider(
       providers: [

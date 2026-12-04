@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/calculator_provider.dart';
 import '../utils/ad_manager.dart';
+import '../utils/consent_manager.dart';
 import '../utils/theme.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -105,7 +106,28 @@ class SettingsPage extends StatelessWidget {
               ),
             ),
           ),
-          
+
+          // Privacy Section (only shown where consent rules apply, e.g. EEA/UK)
+          FutureBuilder<bool>(
+            future: ConsentManager.isPrivacyOptionsRequired(),
+            builder: (context, snapshot) {
+              if (snapshot.data != true) return const SizedBox.shrink();
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 12),
+                  const _SectionHeader(title: 'Privacy'),
+                  ListTile(
+                    leading: const Icon(Icons.privacy_tip_outlined, color: AppTheme.primaryColor),
+                    title: const Text('Privacy Options'),
+                    subtitle: const Text('Change your ad consent choices'),
+                    onTap: ConsentManager.showPrivacyOptions,
+                  ),
+                ],
+              );
+            },
+          ),
+
           const SizedBox(height: 40),
           const Center(
             child: Text(
