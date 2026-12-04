@@ -1,0 +1,372 @@
+PercentPro – Store listing translations
+Each section contains: App name, Short description, Full description.
+
+============================================================
+Language: Spanish (Latin America) – es-419
+============================================================
+App name:
+PercentPro: Calculadora de %
+
+Short description:
+Calcula porcentajes al instante: descuentos, propinas, ganancias e impuestos.
+
+Full description:
+PercentPro hace que los cálculos de porcentajes del día a día sean sencillos. Elige lo que quieres calcular, ingresa tus números y obtén una respuesta clara al instante. Sin fórmulas que memorizar.
+
+QUÉ PUEDES CALCULAR
+• Porcentaje: encuentra cualquier porcentaje de un número, por ejemplo el 15% de 240.
+• Ganancia y pérdida: descubre cuánto subió o bajó un valor en porcentaje.
+• Ofertas y descuentos: conoce el precio final y cuánto ahorras en cualquier oferta.
+• Precio original: calcula el precio antes de impuestos o de un descuento.
+• Cuenta y propina: agrega la propina y divide la cuenta en partes iguales entre amigos.
+
+FÁCIL DE USAR
+• Pantallas limpias y enfocadas: un cálculo por pantalla.
+• Copia cualquier resultado con un solo toque.
+• Modo claro y oscuro para cuidar tu vista.
+• Diseño adaptado a teléfonos y tabletas.
+
+IDEAL PARA
+• Compras, rebajas y comparar ofertas
+• Restaurantes, cuentas y dividir gastos
+• Precios, márgenes y recargos de pequeños negocios
+• Estudiantes que revisan tareas y exámenes
+• Calcular impuestos, IVA y cambios de precio
+
+PAUSAS SIN ANUNCIOS
+PercentPro es gratis y se financia con anuncios. ¿Quieres un descanso? Mira un video corto en Ajustes para quitar los anuncios de banner durante 10 minutos.
+
+Descarga PercentPro y obtén el porcentaje correcto siempre.
+
+============================================================
+Language: Portuguese (Brazil) – pt-BR
+============================================================
+App name:
+PercentPro: Calculadora de %
+
+Short description:
+Calcule porcentagens na hora: descontos, gorjetas, lucro, prejuízo e impostos.
+
+Full description:
+O PercentPro deixa a matemática de porcentagem do dia a dia simples. Escolha o que deseja calcular, digite seus números e receba uma resposta clara na hora. Sem fórmulas para decorar.
+
+O QUE VOCÊ PODE CALCULAR
+• Porcentagem: encontre qualquer porcentagem de um número, como 15% de 240.
+• Lucro e prejuízo: veja quanto um valor subiu ou caiu em porcentagem.
+• Promoções e descontos: descubra o preço final e quanto você economiza.
+• Preço original: calcule o preço antes do imposto ou do desconto.
+• Conta e gorjeta: adicione a gorjeta e divida a conta igualmente entre amigos.
+
+FÁCIL DE USAR
+• Telas limpas e objetivas: um cálculo por tela.
+• Copie qualquer resultado com um toque.
+• Modo claro e escuro para o conforto dos seus olhos.
+• Layout adaptado para celulares e tablets.
+
+PERFEITO PARA
+• Compras, liquidações e comparação de ofertas
+• Restaurantes, contas e divisão de despesas
+• Preços, margens e markup de pequenos negócios
+• Estudantes conferindo lições e provas
+• Calcular impostos e variações de preço
+
+PAUSAS SEM ANÚNCIOS
+O PercentPro é gratuito e mantido por anúncios. Quer uma pausa? Assista a um vídeo curto em Configurações para remover os anúncios de banner por 10 minutos.
+
+Baixe o PercentPro e acerte a porcentagem sempre.
+
+============================================================
+Language: French (France) – fr-FR
+============================================================
+App name:
+PercentPro : Calcul de %
+
+Short description:
+Calculez vos pourcentages : remises, pourboires, gains, pertes et taxes.
+
+Full description:
+PercentPro simplifie les calculs de pourcentage du quotidien. Choisissez ce que vous voulez calculer, saisissez vos nombres et obtenez instantanément une réponse claire. Aucune formule à retenir.
+
+CE QUE VOUS POUVEZ CALCULER
+• Pourcentage : trouvez n'importe quel pourcentage d'un nombre, par exemple 15 % de 240.
+• Gains et pertes : voyez de combien une valeur a augmenté ou baissé, en pourcentage.
+• Soldes et remises : obtenez le prix final et le montant économisé.
+• Prix d'origine : retrouvez le prix avant taxe ou avant remise.
+• Addition et pourboire : ajoutez un pourboire et partagez l'addition entre amis.
+
+SIMPLE À UTILISER
+• Des écrans clairs et épurés : un calcul par écran.
+• Copiez un résultat d'une simple pression.
+• Modes clair et sombre pour le confort de vos yeux.
+• Affichage adapté aux téléphones et aux tablettes.
+
+IDÉAL POUR
+• Le shopping, les soldes et la comparaison d'offres
+• Les restaurants, les additions et le partage des frais
+• Les prix, marges et majorations des petites entreprises
+• Les élèves qui vérifient leurs devoirs et examens
+• Le calcul de la TVA, des taxes et des variations de prix
+
+DES PAUSES SANS PUB
+PercentPro est gratuit et financé par la publicité. Envie d'une pause ? Regardez une courte vidéo dans les Paramètres pour supprimer les bannières pendant 10 minutes.
+
+Téléchargez PercentPro et obtenez le bon pourcentage à chaque fois.
+
+============================================================
+Language: German – de-DE
+============================================================
+App name:
+PercentPro: Prozentrechner
+
+Short description:
+Prozente schnell berechnen: Rabatte, Trinkgeld, Gewinn, Verlust und Steuern.
+
+Full description:
+PercentPro macht alltägliche Prozentrechnung ganz einfach. Wähle aus, was du berechnen möchtest, gib deine Zahlen ein und erhalte sofort ein klares Ergebnis. Keine Formeln zum Auswendiglernen.
+
+DAS KANNST DU BERECHNEN
+• Prozentwert: Finde einen beliebigen Prozentsatz einer Zahl, z. B. 15 % von 240.
+• Gewinn & Verlust: Sieh, um wie viel Prozent ein Wert gestiegen oder gefallen ist.
+• Sale & Rabatt: Ermittle den Endpreis und deine Ersparnis bei jedem Angebot.
+• Ursprungspreis: Rechne den Preis vor Steuer oder Rabatt zurück.
+• Rechnung & Trinkgeld: Füge Trinkgeld hinzu und teile die Rechnung gleichmäßig mit Freunden.
+
+EINFACH ZU BEDIENEN
+• Übersichtliche Bildschirme: eine Berechnung pro Bildschirm.
+• Ergebnisse mit einem Tippen kopieren.
+• Heller und dunkler Modus für angenehmes Lesen.
+• Layout für Smartphones und Tablets optimiert.
+
+PERFEKT FÜR
+• Einkaufen, Schnäppchen und Angebotsvergleiche
+• Restaurants, Rechnungen und das Aufteilen von Kosten
+• Preise, Margen und Aufschläge für Kleinunternehmen
+• Schüler und Studierende beim Prüfen von Aufgaben
+• Mehrwertsteuer, Steuern und Preisänderungen
+
+WERBEFREIE PAUSEN
+PercentPro ist kostenlos und wird durch Werbung finanziert. Lust auf eine Pause? Sieh dir in den Einstellungen ein kurzes Video an und entferne Bannerwerbung für 10 Minuten.
+
+Lade PercentPro herunter und erhalte jedes Mal den richtigen Prozentwert.
+
+============================================================
+Language: Hindi – hi-IN
+============================================================
+App name:
+PercentPro: प्रतिशत कैलकुलेटर
+
+Short description:
+डिस्काउंट, टिप, लाभ-हानि और टैक्स के लिए तेज़ प्रतिशत कैलकुलेटर।
+
+Full description:
+PercentPro रोज़मर्रा के प्रतिशत के हिसाब को आसान बनाता है। चुनें कि आप क्या निकालना चाहते हैं, अपनी संख्याएँ डालें और तुरंत साफ़ जवाब पाएँ। कोई फ़ॉर्मूला याद रखने की ज़रूरत नहीं।
+
+आप क्या निकाल सकते हैं
+• प्रतिशत जाँचें: किसी भी संख्या का प्रतिशत निकालें, जैसे 240 का 15%।
+• लाभ और हानि: देखें कि कोई मान कितने प्रतिशत बढ़ा या घटा।
+• सेल और डिस्काउंट: अंतिम कीमत और अपनी बचत जानें।
+• मूल कीमत: टैक्स या डिस्काउंट से पहले की कीमत निकालें।
+• बिल और टिप: टिप जोड़ें और बिल को दोस्तों में बराबर बाँटें।
+
+इस्तेमाल में आसान
+• साफ़ और सरल स्क्रीन, हर स्क्रीन पर एक हिसाब।
+• एक टैप में कोई भी नतीजा कॉपी करें।
+• आँखों के आराम के लिए लाइट और डार्क मोड।
+• फ़ोन और टैबलेट दोनों के लिए अनुकूल लेआउट।
+
+किसके लिए बढ़िया
+• शॉपिंग, सेल और ऑफ़र की तुलना
+• रेस्टोरेंट, बिल और खर्च बाँटना
+• छोटे व्यापार की कीमत, मार्जिन और मार्कअप
+• होमवर्क और परीक्षा के जवाब जाँचने वाले छात्र
+• टैक्स, GST और कीमत में बदलाव का हिसाब
+
+विज्ञापन से छुट्टी
+PercentPro मुफ़्त है और विज्ञापनों से चलता है। ब्रेक चाहिए? सेटिंग्स में एक छोटा वीडियो देखें और 10 मिनट के लिए बैनर विज्ञापन हटाएँ।
+
+PercentPro डाउनलोड करें और हर बार सही प्रतिशत पाएँ।
+
+============================================================
+Language: Urdu – ur
+============================================================
+App name:
+PercentPro: فیصد کیلکولیٹر
+
+Short description:
+ڈسکاؤنٹ، ٹپ، نفع نقصان اور ٹیکس کے لیے تیز فیصد کیلکولیٹر۔
+
+Full description:
+PercentPro روزمرہ کے فیصد کے حساب کو آسان بناتا ہے۔ منتخب کریں کہ آپ کیا معلوم کرنا چاہتے ہیں، اپنے نمبر درج کریں اور فوراً واضح جواب حاصل کریں۔ کوئی فارمولا یاد رکھنے کی ضرورت نہیں۔
+
+آپ کیا حساب لگا سکتے ہیں
+• فیصد معلوم کریں: کسی بھی عدد کا فیصد نکالیں، جیسے 240 کا 15٪۔
+• نفع اور نقصان: دیکھیں کہ کوئی قیمت کتنے فیصد بڑھی یا گھٹی۔
+• سیل اور ڈسکاؤنٹ: آخری قیمت اور اپنی بچت جانیں۔
+• اصل قیمت: ٹیکس یا ڈسکاؤنٹ سے پہلے کی قیمت معلوم کریں۔
+• بل اور ٹپ: ٹپ شامل کریں اور بل دوستوں میں برابر تقسیم کریں۔
+
+استعمال میں آسان
+• صاف اور سادہ اسکرینیں، ہر اسکرین پر ایک حساب۔
+• ایک ٹیپ سے کوئی بھی نتیجہ کاپی کریں۔
+• آنکھوں کے آرام کے لیے لائٹ اور ڈارک موڈ۔
+• فون اور ٹیبلیٹ دونوں کے لیے موزوں ڈیزائن۔
+
+کن کے لیے بہترین
+• خریداری، سیل اور آفرز کا موازنہ
+• ریسٹورنٹ، بل اور اخراجات کی تقسیم
+• چھوٹے کاروبار کی قیمتیں، مارجن اور مارک اپ
+• ہوم ورک اور امتحان کے جوابات چیک کرنے والے طلبہ
+• ٹیکس، جی ایس ٹی اور قیمت میں تبدیلی کا حساب
+
+اشتہارات سے وقفہ
+PercentPro مفت ہے اور اشتہارات کی مدد سے چلتا ہے۔ وقفہ چاہیے؟ سیٹنگز میں ایک مختصر ویڈیو دیکھیں اور 10 منٹ کے لیے بینر اشتہارات ہٹا دیں۔
+
+PercentPro ڈاؤن لوڈ کریں اور ہر بار درست فیصد حاصل کریں۔
+
+============================================================
+Language: Arabic – ar
+============================================================
+App name:
+PercentPro: حاسبة النسب
+
+Short description:
+احسب النسب المئوية فورًا: الخصومات والإكرامية والربح والخسارة والضرائب.
+
+Full description:
+يجعل PercentPro حسابات النسبة المئوية اليومية سهلة. اختر ما تريد حسابه، وأدخل أرقامك، واحصل على إجابة واضحة فورًا. لا حاجة لحفظ أي معادلات.
+
+ما الذي يمكنك حسابه
+• النسبة المئوية: احسب أي نسبة من أي رقم، مثل 15% من 240.
+• الربح والخسارة: اعرف بكم ارتفعت القيمة أو انخفضت كنسبة مئوية.
+• التخفيضات والخصومات: اعرف السعر النهائي ومقدار ما توفره.
+• السعر الأصلي: احسب السعر قبل الضريبة أو الخصم.
+• الفاتورة والإكرامية: أضف الإكرامية وقسّم الفاتورة بالتساوي مع أصدقائك.
+
+سهل الاستخدام
+• شاشات واضحة ومركّزة: عملية حسابية واحدة لكل شاشة.
+• انسخ أي نتيجة بلمسة واحدة.
+• الوضع الفاتح والداكن لراحة عينيك.
+• تصميم يناسب الهواتف والأجهزة اللوحية.
+
+مثالي لـ
+• التسوق والتخفيضات ومقارنة العروض
+• المطاعم والفواتير وتقسيم التكاليف
+• تسعير المشاريع الصغيرة والهوامش ونسب الربح
+• الطلاب للتحقق من الواجبات والاختبارات
+• حساب الضرائب وضريبة القيمة المضافة وتغيرات الأسعار
+
+استراحة بدون إعلانات
+PercentPro مجاني ويعتمد على الإعلانات. تريد استراحة؟ شاهد فيديو قصيرًا في الإعدادات لإزالة إعلانات البانر لمدة 10 دقائق.
+
+حمّل PercentPro واحصل على النسبة الصحيحة في كل مرة.
+
+============================================================
+Language: Indonesian – id
+============================================================
+App name:
+PercentPro: Kalkulator Persen
+
+Short description:
+Hitung persen dengan cepat: diskon, tip, untung rugi, dan pajak.
+
+Full description:
+PercentPro membuat hitungan persen sehari-hari jadi mudah. Pilih yang ingin dihitung, masukkan angka, dan dapatkan jawaban yang jelas secara instan. Tidak perlu menghafal rumus.
+
+YANG BISA KAMU HITUNG
+• Cek Persen: cari persentase dari angka apa pun, misalnya 15% dari 240.
+• Untung & Rugi: lihat berapa persen suatu nilai naik atau turun.
+• Promo & Diskon: ketahui harga akhir dan berapa yang kamu hemat.
+• Harga Asli: hitung harga sebelum pajak atau diskon.
+• Tagihan & Tip: tambahkan tip dan bagi tagihan rata dengan teman.
+
+MUDAH DIGUNAKAN
+• Layar bersih dan fokus, satu perhitungan per layar.
+• Salin hasil apa pun dengan sekali ketuk.
+• Mode terang dan gelap agar nyaman di mata.
+• Tampilan menyesuaikan ponsel dan tablet.
+
+COCOK UNTUK
+• Belanja, promo, dan membandingkan penawaran
+• Restoran, tagihan, dan berbagi biaya
+• Harga, margin, dan markup usaha kecil
+• Pelajar yang mengecek PR dan ujian
+• Menghitung pajak, PPN, dan perubahan harga
+
+JEDA TANPA IKLAN
+PercentPro gratis dan didukung iklan. Ingin istirahat dari iklan? Tonton satu video singkat di Pengaturan untuk menghapus iklan banner selama 10 menit.
+
+Unduh PercentPro dan dapatkan persentase yang tepat setiap saat.
+
+============================================================
+Language: Turkish – tr-TR
+============================================================
+App name:
+PercentPro: Yüzde Hesaplama
+
+Short description:
+Yüzdeleri anında hesapla: indirim, bahşiş, kâr, zarar ve vergi.
+
+Full description:
+PercentPro günlük yüzde hesaplarını kolaylaştırır. Ne hesaplamak istediğini seç, sayılarını gir ve anında net bir sonuç al. Ezberlenecek formül yok.
+
+NELER HESAPLAYABİLİRSİN
+• Yüzde Bul: herhangi bir sayının yüzdesini bul, örneğin 240'ın %15'i.
+• Kâr ve Zarar: bir değerin yüzde kaç arttığını veya azaldığını gör.
+• İndirim ve Kampanya: son fiyatı ve ne kadar tasarruf ettiğini öğren.
+• Orijinal Fiyat: vergi veya indirimden önceki fiyatı hesapla.
+• Hesap ve Bahşiş: bahşiş ekle ve hesabı arkadaşlarınla eşit böl.
+
+KULLANIMI KOLAY
+• Sade ve odaklı ekranlar, her ekranda tek hesaplama.
+• Sonuçları tek dokunuşla kopyala.
+• Gözlerini yormayan açık ve koyu mod.
+• Telefon ve tabletlere uyumlu tasarım.
+
+ŞUNLAR İÇİN İDEAL
+• Alışveriş, indirimler ve fırsat karşılaştırma
+• Restoranlar, hesaplar ve masrafları bölüşme
+• Küçük işletmeler için fiyat, marj ve kâr oranı
+• Ödev ve sınav cevaplarını kontrol eden öğrenciler
+• KDV, vergi ve fiyat değişimlerini hesaplama
+
+REKLAMSIZ MOLALAR
+PercentPro ücretsizdir ve reklamlarla desteklenir. Mola mı istiyorsun? Ayarlar'da kısa bir video izleyerek banner reklamları 10 dakika boyunca kaldır.
+
+PercentPro'yu indir, her seferinde doğru yüzdeyi bul.
+
+============================================================
+Language: Russian – ru-RU
+============================================================
+App name:
+PercentPro: Калькулятор %
+
+Short description:
+Быстрый расчёт процентов: скидки, чаевые, прибыль, убытки и налоги.
+
+Full description:
+PercentPro упрощает повседневные расчёты процентов. Выберите, что нужно посчитать, введите числа и сразу получите понятный ответ. Никаких формул запоминать не нужно.
+
+ЧТО МОЖНО ПОСЧИТАТЬ
+• Процент от числа: найдите любой процент от числа, например 15% от 240.
+• Прибыль и убыток: узнайте, на сколько процентов выросло или упало значение.
+• Скидки и распродажи: узнайте итоговую цену и сколько вы экономите.
+• Исходная цена: рассчитайте цену до налога или скидки.
+• Счёт и чаевые: добавьте чаевые и разделите счёт поровну с друзьями.
+
+ПРОСТО ПОЛЬЗОВАТЬСЯ
+• Понятные экраны: один расчёт на экране.
+• Копируйте результат одним касанием.
+• Светлая и тёмная тема для комфорта глаз.
+• Интерфейс адаптирован для телефонов и планшетов.
+
+ОТЛИЧНО ПОДХОДИТ ДЛЯ
+• Покупок, распродаж и сравнения предложений
+• Ресторанов, счетов и деления расходов
+• Цен, маржи и наценки в малом бизнесе
+• Учеников и студентов для проверки заданий
+• Расчёта НДС, налогов и изменения цен
+
+ПЕРЕРЫВ ОТ РЕКЛАМЫ
+PercentPro бесплатен и поддерживается рекламой. Хотите отдохнуть от неё? Посмотрите короткое видео в Настройках, и баннерная реклама исчезнет на 10 минут.
+
+Скачайте PercentPro и всегда получайте правильный процент.
