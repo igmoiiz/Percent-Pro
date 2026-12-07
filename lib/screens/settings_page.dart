@@ -79,28 +79,38 @@ class SettingsPage extends StatelessWidget {
                       ),
                     )
                   else
-                    ElevatedButton(
-                      onPressed: () {
-                        AdManager.showRewarded(
-                          onRewardEarned: (reward) {
-                            provider.removeAdsFor(10);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Ads removed for 10 minutes!')),
+                    ValueListenableBuilder<bool>(
+                      valueListenable: AdManager.rewardedReady,
+                      builder: (context, ready, _) => ElevatedButton.icon(
+                        onPressed: () {
+                          final messenger = ScaffoldMessenger.of(context);
+                          final shown = AdManager.showRewarded(
+                            onRewardEarned: (reward) {
+                              provider.removeAdsFor(10);
+                              messenger.showSnackBar(
+                                const SnackBar(content: Text('Ads removed for 10 minutes!')),
+                              );
+                            },
+                            onAdClosed: () {},
+                            onAdFailed: () {
+                              messenger.showSnackBar(
+                                const SnackBar(content: Text('The video couldn\'t play. Please try again.')),
+                              );
+                            },
+                          );
+                          if (!shown) {
+                            messenger.showSnackBar(
+                              const SnackBar(content: Text('No video available right now. Please try again in a minute.')),
                             );
-                          },
-                          onAdClosed: () {},
-                          onAdFailed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Ad failed to load. Please try again later.')),
-                            );
-                          },
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppTheme.primaryColor,
-                        foregroundColor: Colors.white,
+                          }
+                        },
+                        icon: Icon(ready ? Icons.play_circle_outline : Icons.hourglass_empty),
+                        label: Text(ready ? 'Remove Ads for 10 Minutes' : 'Preparing video…'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppTheme.primaryColor,
+                          foregroundColor: Colors.white,
+                        ),
                       ),
-                      child: const Text('Remove Ads for 10 Minutes'),
                     ),
                 ],
               ),
@@ -129,10 +139,14 @@ class SettingsPage extends StatelessWidget {
           ),
 
           const SizedBox(height: 40),
-          const Center(
-            child: Text(
-              'v1.0.0 | Built by Moiz Baloch',
-              style: TextStyle(color: Colors.grey, fontSize: 12),
+          Center(
+            // Long-press shows the last ad error, for troubleshooting.
+            child: GestureDetector(
+              onLongPress: () => _showAdDiagnostics(context),
+              child: const Text(
+                'v1.0.1 | Built by Moiz Baloch',
+                style: TextStyle(color: Colors.grey, fontSize: 12),
+              ),
             ),
           ),
           const SizedBox(height: 20),
@@ -140,6 +154,24 @@ class SettingsPage extends StatelessWidget {
       ),
     );
   }
+}
+
+void _showAdDiagnostics(BuildContext context) {
+  showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Ad diagnostics'),
+      content: SelectableText(
+        AdManager.lastError.value ?? 'No ad errors recorded since the app started.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Close'),
+        ),
+      ],
+    ),
+  );
 }
 
 class _SectionHeader extends StatelessWidget {

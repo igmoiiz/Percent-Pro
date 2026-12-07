@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/calculator_provider.dart';
 import '../utils/ad_manager.dart';
 
+/// Bottom banner. Takes no space until an ad has loaded, retries with
+/// backoff after a failure, and disappears while ads are removed.
 class BannerAdWidget extends StatefulWidget {
   const BannerAdWidget({super.key});
 
@@ -14,6 +19,8 @@ class BannerAdWidget extends StatefulWidget {
 class _BannerAdWidgetState extends State<BannerAdWidget> {
   BannerAd? _bannerAd;
   bool _isLoaded = false;
+  int _attempts = 0;
+  Timer? _retryTimer;
 
   @override
   void initState() {
@@ -21,21 +28,27 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     _loadAd();
   }
 
-  void _loadAd() {
+  Future<void> _loadAd() async {
+    await AdManager.ensureReady();
+    if (!mounted) return;
     _bannerAd = BannerAd(
       adUnitId: AdManager.bannerAdUnitId,
       request: const AdRequest(),
       size: AdSize.banner,
       listener: BannerAdListener(
         onAdLoaded: (ad) {
-          if (mounted) {
-            setState(() {
-              _isLoaded = true;
-            });
-          }
+          _attempts = 0;
+          if (mounted) setState(() => _isLoaded = true);
         },
         onAdFailedToLoad: (ad, err) {
           ad.dispose();
+          _bannerAd = null;
+          AdManager.recordError('Banner', err);
+          if (mounted) setState(() => _isLoaded = false);
+          if (mounted && _attempts < AdManager.maxRetries) {
+            _attempts++;
+            _retryTimer = Timer(AdManager.retryDelay(_attempts), _loadAd);
+          }
         },
       ),
     )..load();
@@ -44,35 +57,30 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<CalculatorProvider>(context);
-    
-    // If ads are removed, hide the widget
-    if (provider.areAdsRemoved) {
+    final ad = _bannerAd;
+
+    if (provider.areAdsRemoved || !_isLoaded || ad == null) {
       return const SizedBox.shrink();
     }
 
-    if (_isLoaded && _bannerAd != null) {
-      return Container(
-        alignment: Alignment.center,
-        width: _bannerAd!.size.width.toDouble(),
-        height: _bannerAd!.size.height.toDouble(),
-        child: AdWidget(ad: _bannerAd!),
-      );
-    }
-    return const SizedBox(
-      height: 50,
-      child: Center(
-        child: Text(
-          'Loading Ad...',
-          style: TextStyle(color: Colors.grey, fontSize: 12),
-        ),
+    return Container(
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      color: provider.isDarkMode
+          ? Colors.white10
+          : Colors.black.withValues(alpha: 0.05),
+      child: SizedBox(
+        width: ad.size.width.toDouble(),
+        height: ad.size.height.toDouble(),
+        child: AdWidget(ad: ad),
       ),
     );
   }
 
   @override
   void dispose() {
+    _retryTimer?.cancel();
     _bannerAd?.dispose();
     super.dispose();
   }
 }
-

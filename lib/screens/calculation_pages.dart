@@ -158,18 +158,7 @@ class BaseCalcPage extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          height: 60,
-          margin: const EdgeInsets.only(bottom: 10),
-          decoration: BoxDecoration(
-            color: provider.isDarkMode
-                ? Colors.white10
-                : Colors.black.withValues(alpha: 0.05),
-          ),
-          child: const BannerAdWidget(),
-        ),
-      ),
+      bottomNavigationBar: const SafeArea(child: BannerAdWidget()),
     );
   }
 }
@@ -179,12 +168,16 @@ class CalcInput extends StatelessWidget {
   final String label;
   final TextEditingController controller;
   final String? prefixText;
+  final String? hintText;
+  final bool decimal;
 
   const CalcInput({
     super.key,
     required this.label,
     required this.controller,
     this.prefixText,
+    this.hintText,
+    this.decimal = true,
   });
 
   @override
@@ -193,10 +186,20 @@ class CalcInput extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 16),
       child: TextField(
         controller: controller,
-        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        keyboardType: TextInputType.numberWithOptions(
+          decimal: decimal,
+          signed: decimal,
+        ),
+        textInputAction: TextInputAction.next,
+        inputFormatters: [
+          FilteringTextInputFormatter.allow(
+            decimal ? RegExp(r'[0-9.,\- ]') : RegExp(r'[0-9]'),
+          ),
+        ],
         style: const TextStyle(fontSize: 18),
         decoration: InputDecoration(
           labelText: label,
+          hintText: hintText,
           prefixText: prefixText,
           floatingLabelBehavior: FloatingLabelBehavior.always,
         ),
@@ -204,6 +207,61 @@ class CalcInput extends StatelessWidget {
     );
   }
 }
+
+// --- SHARED PAGE LOGIC ---
+
+/// Owns the text controllers of a calculator page, disposes them, and
+/// turns invalid input into a friendly message instead of a silent 0.
+mixin _CalcPageState<T extends StatefulWidget> on State<T> {
+  final List<TextEditingController> _controllers = [];
+
+  TextEditingController newController() {
+    final c = TextEditingController();
+    _controllers.add(c);
+    return c;
+  }
+
+  CalculatorProvider get provider =>
+      Provider.of<CalculatorProvider>(context, listen: false);
+
+  /// Reads a field; shows [error] and returns null if it is empty/invalid.
+  double? readField(TextEditingController c, String fieldName) {
+    final value = CalculatorProvider.parseNumber(c.text);
+    if (value == null) {
+      showError('Please enter a valid number for "$fieldName".');
+    }
+    return value;
+  }
+
+  void showError(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  /// Applies a result, hides the keyboard and counts it for ads.
+  void finishCalculation(VoidCallback update) {
+    FocusScope.of(context).unfocus();
+    setState(update);
+    AdManager.showInterstitialIfNeeded(provider);
+  }
+
+  void clearFields() {
+    for (final c in _controllers) {
+      c.clear();
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final c in _controllers) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+}
+
+String _fmt(double v) => v.toStringAsFixed(2);
 
 // --- SPECIFIC PAGES ---
 
@@ -213,14 +271,14 @@ class PercentagePage extends StatefulWidget {
   State<PercentagePage> createState() => _PercentagePageState();
 }
 
-class _PercentagePageState extends State<PercentagePage> {
-  final _c1 = TextEditingController();
-  final _c2 = TextEditingController();
+class _PercentagePageState extends State<PercentagePage>
+    with _CalcPageState<PercentagePage> {
+  late final _c1 = newController();
+  late final _c2 = newController();
   String _res = '0.00';
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<CalculatorProvider>(context, listen: false);
     return BaseCalcPage(
       title: 'Check Percentage',
       description:
@@ -231,16 +289,14 @@ class _PercentagePageState extends State<PercentagePage> {
       ],
       result: _res,
       onCalculate: () {
-        double p = double.tryParse(_c1.text) ?? 0;
-        double v = double.tryParse(_c2.text) ?? 0;
-        setState(
-          () => _res = provider.calcPercentageOf(v, p).toStringAsFixed(2),
-        );
-        AdManager.showInterstitialIfNeeded(provider);
+        final p = readField(_c1, 'What is (%)');
+        if (p == null) return;
+        final v = readField(_c2, 'Of (Total Value)');
+        if (v == null) return;
+        finishCalculation(() => _res = _fmt(provider.calcPercentageOf(v, p)));
       },
       onReset: () => setState(() {
-        _c1.clear();
-        _c2.clear();
+        clearFields();
         _res = '0.00';
       }),
     );
@@ -253,44 +309,49 @@ class ChangePage extends StatefulWidget {
   State<ChangePage> createState() => _ChangePageState();
 }
 
-class _ChangePageState extends State<ChangePage> {
-  final _c1 = TextEditingController();
-  final _c2 = TextEditingController();
+class _ChangePageState extends State<ChangePage>
+    with _CalcPageState<ChangePage> {
+  late final _c1 = newController();
+  late final _c2 = newController();
   String _res = '0.00';
+  String? _detail;
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<CalculatorProvider>(context, listen: false);
     return BaseCalcPage(
       title: 'Profit & Loss',
       description:
           'Find how much a price has increased or decreased in percentage.',
       fields: [
-        CalcInput(
-          label: 'Old / Original Price',
-          controller: _c1,
-          prefixText: '\$',
-        ),
-        CalcInput(
-          label: 'New / Current Price',
-          controller: _c2,
-          prefixText: '\$',
-        ),
+        CalcInput(label: 'Old / Original Price', controller: _c1),
+        CalcInput(label: 'New / Current Price', controller: _c2),
       ],
       result: _res,
       resultSuffix: '%',
+      subResult: _detail,
       onCalculate: () {
-        double o = double.tryParse(_c1.text) ?? 0;
-        double n = double.tryParse(_c2.text) ?? 0;
-        setState(
-          () => _res = provider.calcChangePercentage(o, n).toStringAsFixed(2),
-        );
-        AdManager.showInterstitialIfNeeded(provider);
+        final o = readField(_c1, 'Old / Original Price');
+        if (o == null) return;
+        final n = readField(_c2, 'New / Current Price');
+        if (n == null) return;
+        if (o == 0) {
+          showError('The original price can\'t be 0.');
+          return;
+        }
+        final diff = n - o;
+        finishCalculation(() {
+          _res = _fmt(provider.calcChangePercentage(o, n));
+          _detail = diff > 0
+              ? 'Profit of ${_fmt(diff)}'
+              : diff < 0
+              ? 'Loss of ${_fmt(-diff)}'
+              : 'No change';
+        });
       },
       onReset: () => setState(() {
-        _c1.clear();
-        _c2.clear();
+        clearFields();
         _res = '0.00';
+        _detail = null;
       }),
     );
   }
@@ -302,36 +363,40 @@ class DiscountPage extends StatefulWidget {
   State<DiscountPage> createState() => _DiscountPageState();
 }
 
-class _DiscountPageState extends State<DiscountPage> {
-  final _c1 = TextEditingController();
-  final _c2 = TextEditingController();
+class _DiscountPageState extends State<DiscountPage>
+    with _CalcPageState<DiscountPage> {
+  late final _c1 = newController();
+  late final _c2 = newController();
   String _res = '0.00';
   String _savings = '0.00';
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<CalculatorProvider>(context, listen: false);
     return BaseCalcPage(
       title: 'Sale & Discount',
       description: 'Calculate the final price after a discount.',
       fields: [
-        CalcInput(label: 'Original Price', controller: _c1, prefixText: '\$'),
+        CalcInput(label: 'Original Price', controller: _c1),
         CalcInput(label: 'Discount (%)', controller: _c2),
       ],
       result: _res,
-      subResult: 'Total Savings: \$$_savings',
+      subResult: 'You save: $_savings',
       onCalculate: () {
-        double p = double.tryParse(_c1.text) ?? 0;
-        double d = double.tryParse(_c2.text) ?? 0;
-        setState(() {
-          _res = provider.calcDiscount(p, d).toStringAsFixed(2);
-          _savings = provider.calcSavings(p, d).toStringAsFixed(2);
+        final p = readField(_c1, 'Original Price');
+        if (p == null) return;
+        final d = readField(_c2, 'Discount (%)');
+        if (d == null) return;
+        if (d < 0 || d > 100) {
+          showError('Discount must be between 0 and 100%.');
+          return;
+        }
+        finishCalculation(() {
+          _res = _fmt(provider.calcDiscount(p, d));
+          _savings = _fmt(provider.calcSavings(p, d));
         });
-        AdManager.showInterstitialIfNeeded(provider);
       },
       onReset: () => setState(() {
-        _c1.clear();
-        _c2.clear();
+        clearFields();
         _res = '0.00';
         _savings = '0.00';
       }),
@@ -345,48 +410,54 @@ class ReversePage extends StatefulWidget {
   State<ReversePage> createState() => _ReversePageState();
 }
 
-class _ReversePageState extends State<ReversePage> {
-  final _c1 = TextEditingController();
-  final _c2 = TextEditingController();
+class _ReversePageState extends State<ReversePage>
+    with _CalcPageState<ReversePage> {
+  late final _c1 = newController();
+  late final _c2 = newController();
   String _res = '0.00';
   bool _wasIncrease = true;
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<CalculatorProvider>(context, listen: false);
     return BaseCalcPage(
       title: 'Original Price',
       description:
           'Find the price before a tax or margin was added or removed.',
       fields: [
-        CalcInput(label: 'Final Price', controller: _c1, prefixText: '\$'),
+        CalcInput(label: 'Final Price', controller: _c1),
         CalcInput(label: 'Percentage (%)', controller: _c2),
-        Row(
-          children: [
-            const Text('Was it an addition? (e.g. Tax)'),
-            const Spacer(),
-            Switch(
-              value: _wasIncrease,
-              onChanged: (val) => setState(() => _wasIncrease = val),
-              activeTrackColor: AppTheme.primaryColor,
-            ),
-          ],
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(
+            _wasIncrease
+                ? 'Percentage was added (e.g. tax)'
+                : 'Percentage was taken off (e.g. discount)',
+          ),
+          value: _wasIncrease,
+          onChanged: (val) => setState(() => _wasIncrease = val),
+          activeTrackColor: AppTheme.primaryColor,
         ),
       ],
       result: _res,
       onCalculate: () {
-        double v = double.tryParse(_c1.text) ?? 0;
-        double p = double.tryParse(_c2.text) ?? 0;
-        setState(
-          () => _res = provider
-              .calcOriginalPrice(v, p, _wasIncrease)
-              .toStringAsFixed(2),
+        final v = readField(_c1, 'Final Price');
+        if (v == null) return;
+        final p = readField(_c2, 'Percentage (%)');
+        if (p == null) return;
+        if (!_wasIncrease && p >= 100) {
+          showError('A discount must be less than 100%.');
+          return;
+        }
+        if (_wasIncrease && p <= -100) {
+          showError('Percentage must be greater than -100%.');
+          return;
+        }
+        finishCalculation(
+          () => _res = _fmt(provider.calcOriginalPrice(v, p, _wasIncrease)),
         );
-        AdManager.showInterstitialIfNeeded(provider);
       },
       onReset: () => setState(() {
-        _c1.clear();
-        _c2.clear();
+        clearFields();
         _res = '0.00';
       }),
     );
@@ -399,42 +470,58 @@ class TipPage extends StatefulWidget {
   State<TipPage> createState() => _TipPageState();
 }
 
-class _TipPageState extends State<TipPage> {
-  final _c1 = TextEditingController();
-  final _c2 = TextEditingController();
-  final _c3 = TextEditingController();
+class _TipPageState extends State<TipPage> with _CalcPageState<TipPage> {
+  late final _c1 = newController();
+  late final _c2 = newController();
+  late final _c3 = newController();
   String _res = '0.00';
   String _total = '0.00';
+  String _tip = '0.00';
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<CalculatorProvider>(context, listen: false);
     return BaseCalcPage(
       title: 'Bill & Tip',
       description: 'Split the bill and add tips easily.',
       fields: [
-        CalcInput(label: 'Bill Total', controller: _c1, prefixText: '\$'),
+        CalcInput(label: 'Bill Total', controller: _c1),
         CalcInput(label: 'Tip (%)', controller: _c2),
-        CalcInput(label: 'Number of People', controller: _c3),
+        CalcInput(
+          label: 'Number of People',
+          controller: _c3,
+          hintText: '1',
+          decimal: false,
+        ),
       ],
       result: _res,
       resultSuffix: ' / person',
-      subResult: 'Final Total: \$$_total',
+      subResult: 'Tip: $_tip  •  Total: $_total',
       onCalculate: () {
-        double t = double.tryParse(_c1.text) ?? 0;
-        double tp = double.tryParse(_c2.text) ?? 0;
-        int p = int.tryParse(_c3.text) ?? 1;
-        setState(() {
-          _res = provider.calcPerPerson(t, tp, p).toStringAsFixed(2);
-          _total = provider.calcTotalWithTip(t, tp).toStringAsFixed(2);
+        final t = readField(_c1, 'Bill Total');
+        if (t == null) return;
+        final tp = readField(_c2, 'Tip (%)');
+        if (tp == null) return;
+        if (tp < 0) {
+          showError('Tip can\'t be negative.');
+          return;
+        }
+        final people = _c3.text.trim().isEmpty
+            ? 1.0
+            : CalculatorProvider.parseNumber(_c3.text);
+        if (people == null || people < 1 || people != people.roundToDouble()) {
+          showError('Number of people must be a whole number, 1 or more.');
+          return;
+        }
+        finishCalculation(() {
+          _res = _fmt(provider.calcPerPerson(t, tp, people.toInt()));
+          _tip = _fmt(provider.calcTipAmount(t, tp));
+          _total = _fmt(provider.calcTotalWithTip(t, tp));
         });
-        AdManager.showInterstitialIfNeeded(provider);
       },
       onReset: () => setState(() {
-        _c1.clear();
-        _c2.clear();
-        _c3.clear();
+        clearFields();
         _res = '0.00';
+        _tip = '0.00';
         _total = '0.00';
       }),
     );
