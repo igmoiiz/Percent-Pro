@@ -1,24 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 import 'providers/calculator_provider.dart';
-import 'utils/consent_manager.dart';
+import 'utils/ad_manager.dart';
 import 'utils/theme.dart';
 import 'screens/home_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Collect GDPR/UK consent before any ad is requested.
-  await ConsentManager.gatherConsent();
-  await MobileAds.instance.initialize();
+  final provider = CalculatorProvider();
+  await provider.loadPreferences();
   runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => CalculatorProvider()),
-      ],
-      child: const MainApp(),
-    ),
+    ChangeNotifierProvider.value(value: provider, child: const MainApp()),
   );
+  // Consent + SDK start in the background; every ad load waits for it.
+  AdManager.ensureReady();
 }
 
 class MainApp extends StatelessWidget {

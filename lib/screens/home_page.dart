@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../providers/calculator_provider.dart';
 import '../utils/ad_manager.dart';
 import 'calculation_pages.dart';
 import 'settings_page.dart';
@@ -23,7 +21,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<CalculatorProvider>(context);
     final size = MediaQuery.of(context).size;
     final isTablet = size.width > 600;
 
@@ -122,20 +119,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          height: 60,
-          margin: const EdgeInsets.only(
-            bottom: 10,
-          ), // Extra safety for system bar
-          decoration: BoxDecoration(
-            color: provider.isDarkMode
-                ? Colors.white10
-                : Colors.black.withValues(alpha: 0.05),
-          ),
-          child: const BannerAdWidget(),
-        ),
-      ),
+      bottomNavigationBar: const SafeArea(child: BannerAdWidget()),
     );
   }
 }
